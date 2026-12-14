@@ -7,3 +7,5 @@ sentence-transformers
 requests
 python-dotenv
 langdetect
+reportlab>=4.5,<5
+pillow>=7.1,<13

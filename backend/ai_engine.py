@@ -215,7 +215,7 @@ Requirements:
     ]
 
     # First attempt.
-    result = _call_openrouter(messages, max_tokens=8000)
+    result = _call_openrouter(messages, max_tokens=16000)
     answer = _extract_text(result)
     finish_reason = _get_finish_reason(result)
 
@@ -240,7 +240,7 @@ Requirements:
         },
     ]
 
-    retry_result = _call_openrouter(retry_messages, max_tokens=8000)
+    retry_result = _call_openrouter(retry_messages, max_tokens=24000)
     retry_answer = _extract_text(retry_result)
     retry_finish_reason = _get_finish_reason(retry_result)
 

@@ -16,6 +16,37 @@ def display_value(value):
 
 
 # ============================================================
+# FORMAT UPLOADED CLINICAL REPORTS
+# ============================================================
+
+def format_uploaded_reports(reports):
+
+    if not reports:
+        return "No clinical reports uploaded."
+
+    filenames = []
+
+    for report in reports:
+
+        if isinstance(report, dict):
+            filename = report.get("filename")
+
+        elif isinstance(report, str):
+            filename = report
+
+        else:
+            continue
+
+        if filename:
+            filenames.append(str(filename))
+
+    if not filenames:
+        return "No clinical report filenames available."
+
+    return "; ".join(filenames)
+
+
+# ============================================================
 # PATIENT SUMMARY
 # ============================================================
 
@@ -128,7 +159,7 @@ Additional clinical notes:
 {display_value(p.get('additional_notes'))}
 
 Uploaded clinical reports:
-{display_value(p.get('uploaded_reports'))}
+{format_uploaded_reports(p.get('uploaded_reports'))}
 """
     return summary.strip()
 
@@ -329,13 +360,63 @@ RETRIEVED EVIDENCE
 
 ASSESSMENT FORMAT
 
-1. Overall Risk Assessment
-2. Key Risk Indicators
-3. Relevant Clinical Measurements
-4. Protective or Lower-Risk Factors
-5. Missing or Uncertain Information
-6. Evidence-Based Interpretation
-7. Important Limitations
+Generate the assessment using the following standardized
+Markdown report structure.
+
+Use each heading exactly as written.
+
+## 1. Patient Summary
+Provide a concise, factual summary of the patient information
+supplied above. Include relevant available demographic,
+anthropometric, laboratory, lifestyle and medical-history
+details. Do not invent missing information.
+
+## 2. Overall Risk Assessment
+Provide a cautious, evidence-grounded interpretation of the
+available information. Do not diagnose the patient.
+
+## 3. Key Risk Indicators
+Identify relevant reported risk indicators and briefly
+explain their clinical relevance using retrieved evidence.
+
+## 4. Relevant Clinical Measurements
+Present relevant supplied measurements and distinguish
+measured values from their clinical interpretation.
+
+## 5. Protective or Lower-Risk Factors
+Identify protective factors only when supported by the
+provided patient information and retrieved evidence.
+
+## 6. Missing or Uncertain Information
+Clearly identify important missing, incomplete or uncertain
+patient information. Do not interpret missing data as
+negative findings.
+
+## 7. Evidence-Based Interpretation
+Explain how the available patient information relates to
+the retrieved medical literature. Place evidence citations
+next to the relevant claims.
+
+## 8. Important Limitations
+Explain limitations arising from missing data, evidence
+quality, uncertainty and the research-prototype nature
+of this system.
+
+## 9. Evidence References
+List the retrieved evidence sources actually cited in the
+assessment. Use only the supplied article identifiers and
+source details.
+
+REPORT FORMATTING RULES
+
+- Use the exact Markdown headings above.
+- Keep explanations concise, clear and clinically readable.
+- Use bullet points where they improve readability.
+- Separate patient-reported facts from clinical interpretation.
+- Do not repeat the entire patient information unnecessarily.
+- Do not omit a section; write "Not available" or explain
+  the limitation when information is insufficient.
+- Place citations close to the claims they support.
 
 
 EVIDENCE CITATION RULES
@@ -409,6 +490,7 @@ professional clinical assessment.
     # --------------------------------------------------------
     # LLM GENERATION
     # --------------------------------------------------------
+
     try:
 
         print("DEBUG - Full LLM prompt length:", len(llm_question))
@@ -425,7 +507,7 @@ professional clinical assessment.
 
     except Exception as error:
 
-     return {
+        return {
             "success": False,
             "assessment": (
                 f"AI generation failed: {type(error).__name__}: {error}"
@@ -436,6 +518,7 @@ professional clinical assessment.
             "guardrail_flags": {},
             "guardrail_status": "NOT PERFORMED",
         }
+
     # --------------------------------------------------------
     # CLINICAL SAFETY GUARDRAILS
     # --------------------------------------------------------
