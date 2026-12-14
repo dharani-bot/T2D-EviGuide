@@ -311,7 +311,7 @@ with tab_overview:
     with col1:
         physical_activity = st.selectbox(
             "Physical Activity Frequency",
-            ["Daily", "4Ã¢â‚¬â€œ6 days/week", "2Ã¢â‚¬â€œ3 days/week",
+            ["Daily", "4-6 days/week", "2-3 days/week",
              "Less than once/week", "Never", "Unknown"],
         )
     with col2:
@@ -340,24 +340,19 @@ with tab_overview:
             ["Never", "Occasional", "Regular", "Unknown"],
         )
 
-     = st.selectbox(
+    activity_30min = st.selectbox(
         "Do you engage in at least 30 minutes of physical activity daily?",
         ["Yes", "No", "Unknown"],
-        key="findrisc_activity",
     )
 
     st.caption("Includes physical activity during work and leisure time.")
-
-
-
-    st.caption("Includes phyactivity_30minsical activity during work and leisure time.")
 
     section_heading("6. Dietary & Food Information")
     col1, col2, col3 = st.columns(3)
     with col1:
         fruit_vegetable_intake = st.selectbox(
             "Fruit & Vegetable Intake",
-            ["=5 servings/day", "3Ã¢â‚¬â€œ4 servings/day", "1Ã¢â‚¬â€œ2 servings/day",
+            ["=5 servings/day", "3-4 servings/day", "1-2 servings/day",
              "Rarely", "Unknown"],
         )
     with col2:
@@ -377,17 +372,17 @@ with tab_overview:
     with col1:
         sweets_added_sugar = st.selectbox(
             "Sweets / Added Sugar",
-            ["None", "Rarely", "1Ã¢â‚¬â€œ3 times/week", "4Ã¢â‚¬â€œ6 times/week", "Daily"],
+            ["None", "Rarely", "1-3 times/week", "4-6 times/week", "Daily"],
         )
     with col2:
         fried_food = st.selectbox(
             "Fried / High-Fat Food",
-            ["None", "Rarely", "1Ã¢â‚¬â€œ3 times/week", "4Ã¢â‚¬â€œ6 times/week", "Daily"],
+            ["None", "Rarely", "1-3 times/week", "4-6 times/week", "Daily"],
         )
     with col3:
         processed_food = st.selectbox(
             "Processed / Packaged Food",
-            ["None", "Rarely", "1Ã¢â‚¬â€œ3 times/week", "4Ã¢â‚¬â€œ6 times/week", "Daily"],
+            ["None", "Rarely", "1-3 times/week", "4-6 times/week", "Daily"],
         )
 
     dietary_notes = st.text_area(
@@ -813,7 +808,7 @@ with tab_safety:
     )
     
  # ============================================================
-# 12. AI & EVIDENCE Ã¢â‚¬â€ SUPPORTING LITERATURE
+# 12. AI & EVIDENCE-SUPPORTING LITERATURE
 # ============================================================
 
 with tab_evidence:
@@ -853,7 +848,7 @@ with tab_evidence:
                 evidence_number = item.get("evidence_number", "")
                 article_id = item.get("article_id", "Unknown")
                 title = item.get("title") or item.get("source") or article_id
-                with st.expander(f"Evidence {evidence_number} Ã¢â‚¬â€ {title}"):
+                with st.expander(f"Evidence {evidence_number}- {title}"):
                     st.write(item.get("title", "No title available."))
                     st.write(item.get("text", item.get("document", "No evidence text available.")))
                     publication_year = item.get("year", item.get("publication_year", ""))
