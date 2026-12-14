@@ -254,7 +254,7 @@ with tab_overview:
         )
         
     calculated_bmi = round(weight / ((height / 100) ** 2), 2)
-    st.metric("Calculated BMI", f"{calculated_bmi:.1f} kg/mÃ‚Â²")
+    st.metric("Calculated BMI", f"{calculated_bmi:.1f} kg/m²")
 
     section_heading("3. Laboratory Measurements")
     col1, col2, col3, col4 = st.columns(4)
@@ -576,7 +576,7 @@ with tab_overview:
     summary_rows = [
         {"Clinical Parameter": "Age", "Patient Information": f"{age} years"},
         {"Clinical Parameter": "Sex", "Patient Information": sex},
-        {"Clinical Parameter": "BMI", "Patient Information": f"{calculated_bmi:.1f} kg/mÃ‚Â²"},
+        {"Clinical Parameter": "BMI", "Patient Information": f"{calculated_bmi:.1f} kg/m²"},
         {"Clinical Parameter": "Fasting glucose", "Patient Information": f"{fasting_glucose:.1f} mg/dL"},
         {"Clinical Parameter": "HbA1c", "Patient Information": f"{hba1c:.1f}%"},
         {"Clinical Parameter": "Blood pressure", "Patient Information": f"{systolic_bp:.0f}/{diastolic_bp:.0f} mmHg"},
@@ -601,7 +601,7 @@ with tab_overview:
 
     fig, axes = plt.subplots(1, 3, figsize=(14, 3.8))
     indicators = [
-        ("BMI", calculated_bmi, 23, 25, "kg/mÃ‚Â²", 40),
+        ("BMI", calculated_bmi, 23, 25, "kg/m²", 40),
         ("Fasting Glucose", fasting_glucose, 100, 126, "mg/dL", 250),
         ("HbA1c", hba1c, 5.7, 6.5, "%", 12),
     ]
@@ -649,7 +649,7 @@ with tab_overview:
 
                         fig, axes = plt.subplots(1, 3, figsize=(14, 4))
                         chart_data = [
-                            ("BMI", calculated_bmi, 23, 25, 40, "kg/mÃ‚Â²"),
+                            ("BMI", calculated_bmi, 23, 25, 40, "kg/m²"),
                             ("Fasting Glucose", fasting_glucose, 100, 126, 250, "mg/dL"),
                             ("HbA1c", hba1c, 5.7, 6.5, 12, "%"),
                         ]
@@ -689,7 +689,7 @@ with tab_overview:
 
                         risk_rows.append({
                             "Clinical Indicator": "BMI",
-                            "Patient Finding": f"{calculated_bmi:.1f} kg/mÃ‚Â²",
+                            "Patient Finding": f"{calculated_bmi:.1f} kg/m²",
                             "Interpretation": bmi_interpretation,
                             "Attention": bmi_attention,
                         })
@@ -1147,7 +1147,7 @@ with tab_assessment:
 
     validated_bmi = validation_result.get("calculated_bmi")
     if validated_bmi is not None:
-        st.metric("Validated BMI", f"{validated_bmi:.1f} kg/mÃ‚Â²")
+        st.metric("Validated BMI", f"{validated_bmi:.1f} kg/m²")
         
         # ============================================================
 # 11. SAFETY REVIEW
