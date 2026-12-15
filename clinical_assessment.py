@@ -297,8 +297,8 @@ def generate_risk_assessment(patient_data, top_k=3):
             top_k=top_k
         )
 
-    except Exception:
-
+    except Exception as e:
+        print(f"RAG EVIDENCE RETRIEVAL ERROR: {e}")
         return {
             "success": False,
             "assessment": (
